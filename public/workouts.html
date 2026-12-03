@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="color-scheme" content="dark">
+	<title>Тренировки — Кузнецова Светлана</title>
+	<link rel="stylesheet" href="/style.css">
+
+	<link rel="manifest" href="/manifest.json">
+	<meta name="theme-color" content="#0a0e27">
+	<link rel="icon" href="/images/icon-192.png" type="image/png">
+	<link rel="apple-touch-icon" href="/images/icon-192.png">
+</head>
+<body class="theme-dark">
+
+	<div class="stars"></div>
+
+	<header id="top">
+		<div class="header-text">
+			<h1>Тренировки</h1>
+			<p>ЛР №7: CRUD над базой SQLite через REST API /api/workouts</p>
+		</div>
+	</header>
+
+	<nav aria-label="Основное меню">
+		<ul class="nav-list">
+			<li><a href="/">Главная</a></li>
+			<li><a href="/about">О себе</a></li>
+			<li><a href="/workouts">Тренировки</a></li>
+			<li><a href="/api/workouts">API (JSON)</a></li>
+		</ul>
+	</nav>
+
+	<main>
+		<div class="wide">
+
+			<!-- CREATE / UPDATE -->
+			<section aria-labelledby="form-title">
+				<h2 id="form-title">Добавить тренировку</h2>
+				<form id="workout-form" novalidate>
+					<label for="name-input">Название</label>
+					<input type="text" id="name-input" name="workout_name" maxlength="100" placeholder="Например, Утренняя пробежка" required>
+
+					<label for="duration-input">Длительность, минут</label>
+					<input type="number" id="duration-input" name="duration_min" min="1" step="1" placeholder="30" required>
+
+					<label for="type-select">Тип</label>
+					<select id="type-select" name="type" required>
+						<option value="cardio">Кардио</option>
+						<option value="strength">Силовая</option>
+						<option value="yoga">Йога</option>
+					</select>
+
+					<div class="toolbar">
+						<button type="submit" id="submit-btn">Добавить</button>
+						<button type="button" id="cancel-btn" class="btn-secondary" hidden>Отмена</button>
+					</div>
+				</form>
+				<p id="message" class="note" role="status" aria-live="polite"></p>
+			</section>
+
+			<!-- READ -->
+			<section aria-labelledby="list-title">
+				<h2 id="list-title">Список тренировок</h2>
+
+				<div class="filters">
+					<div>
+						<label for="filter-type">Тип</label>
+						<select id="filter-type">
+							<option value="">Все</option>
+							<option value="cardio">Кардио</option>
+							<option value="strength">Силовая</option>
+							<option value="yoga">Йога</option>
+						</select>
+					</div>
+					<div>
+						<label for="sort-order">Сортировка по длительности</label>
+						<select id="sort-order">
+							<option value="asc">По возрастанию</option>
+							<option value="desc">По убыванию</option>
+						</select>
+					</div>
+				</div>
+
+				<p id="summary" aria-live="polite">Загрузка…</p>
+
+				<div class="table-wrap">
+					<table>
+						<thead>
+							<tr>
+								<th scope="col">№</th>
+								<th scope="col">Название</th>
+								<th scope="col">Тип</th>
+								<th scope="col">Минут</th>
+								<th scope="col">Действия</th>
+							</tr>
+						</thead>
+						<tbody id="table-body"></tbody>
+					</table>
+				</div>
+				<p id="empty-message" class="note" hidden>Тренировок нет.</p>
+			</section>
+		</div>
+	</main>
+
+	<footer>
+		<p>&copy; 2026 Кузнецова Светлана</p>
+	</footer>
+
+	<script src="/workouts.js"></script>
+	<script src="/pwa.js"></script>
+</body>
+</html>
